@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume | Smart ATS</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080706;
+            color: #fff8f2;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #120c08;
+            border-right: 1px solid #493020;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #ff7900;
+        }
+
+        .side-label {
+            color: #927d6e;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin: 45px 12px 15px;
+        }
+
+        .side-link {
+            display: block;
+            padding: 14px;
+            margin: 7px 0;
+            color: #b8aaa0;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: #39200f;
+            color: #ff922d;
+        }
+
+        .side-link.active {
+            border-left: 3px solid #ff7900;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 45px 5%;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .back-button {
+            color: #ff922d;
+            text-decoration: none;
+            border: 1px solid #493020;
+            padding: 11px 17px;
+            border-radius: 9px;
+        }
+
+        .back-button:hover {
+            background: #39200f;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #ff7900;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .heading h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            margin: 13px 0;
+        }
+
+        .heading p {
+            color: #b8aaa0;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .upload-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(230px, .8fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .upload-card,
+        .info-card {
+            background: linear-gradient(145deg, #21150f, #120c08);
+            border: 1px solid #493020;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .upload-card h3,
+        .info-card h3 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        .drop-zone {
+            border: 2px dashed #75401d;
+            background: rgba(255, 121, 0, .045);
+            border-radius: 15px;
+            padding: 45px 20px;
+            text-align: center;
+            margin: 25px 0;
+            transition: .2s;
+        }
+
+        .drop-zone:hover {
+            border-color: #ff7900;
+            background: rgba(255, 121, 0, .09);
+        }
+
+        .document-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            background: #39200f;
+            color: #ff922d;
+            font-size: 35px;
+        }
+
+        .drop-zone h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .drop-zone p {
+            color: #b8aaa0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            max-width: 370px;
+            margin: 25px auto 0;
+            padding: 13px;
+            border: 1px solid #75401d;
+            border-radius: 9px;
+            background: #17100c;
+            color: #fff8f2;
+        }
+
+        .file-input::file-selector-button {
+            background: #ff7900;
+            color: #080706;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .upload-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #ff6500, #ff9b16);
+            color: #100904;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 121, 0, .2);
+        }
+
+        .upload-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-card {
+            padding: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 13px;
+            margin: 23px 0;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #39200f;
+            border-radius: 9px;
+            color: #ff922d;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .info-item p {
+            color: #b8aaa0;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        #resumeDetails {
+            margin-top: 20px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        #resumeDetails pre {
+            white-space: pre-wrap;
+            max-height: 250px;
+            overflow-y: auto;
+            background: #080706;
+            border: 1px solid #493020;
+            padding: 15px;
+            border-radius: 10px;
+            color: #d8c7b9;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .side-label {
+                margin-top: 20px;
+            }
+
+            .main {
+                padding: 25px 18px;
+            }
+
+            .upload-card,
+            .info-card {
+                padding: 20px;
+            }
+
+            .topbar {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <a href="../index.html" class="brand">Smart<span>ATS</span></a>
+
+        <p class="side-label">WORKSPACE</p>
+
+        <a href="dashboard.html" class="side-link">▦ Dashboard</a>
+        <a href="upload-resume.html" class="side-link active">▤ Add Resume</a>
+
+        <div style="margin-top:45px;border-top:1px solid #493020;padding-top:20px;">
+            <a href="../index.html" class="side-link">← Home</a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Resume Management</h2>
+            <a href="dashboard.html" class="back-button">← Dashboard</a>
+        </div>
+
+        <section class="heading">
+            <span class="eyebrow">SMART ATS / RESUME ANALYSIS</span>
+            <h1>Upload Your Resume<span style="color:#ff7900">.</span></h1>
+            <p>
+                Give your career profile a powerful start. Upload your resume
+                and let Smart ATS extract your skills and experience for
+                intelligent candidate matching.
+            </p>
+        </section>
+
+        <div class="upload-container">
+
+            <section class="upload-card">
+                <h3>Upload Resume</h3>
+                <p style="color:#b8aaa0;font-size:13px;">
+                    Select your latest resume in PDF format.
+                </p>
+
+                <form id="resumeForm">
+
+                    <div class="drop-zone">
+                        <div class="document-icon">▤</div>
+
+                        <h2>Choose your resume</h2>
+
+                        <p>
+                            Select a PDF file from your device.
+                            <br>
+                            Maximum file size: 10 MB
+                        </p>
+
+                        <input
+                            type="file"
+                            id="resumeFile"
+                            class="file-input"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="upload-button">
+                        ↑ &nbsp; Upload & Analyze Resume
+                    </button>
+
+                </form>
+
+                <p id="message"></p>
+                <div id="resumeDetails"></div>
+            </section>
+
+            <aside class="info-card">
+                <h3>Upload Guidelines</h3>
+
+                <div class="info-item">
+                    <div class="info-icon">PDF</div>
+                    <div>
+                        <strong>PDF Format</strong>
+                        <p>Upload your resume as a PDF document.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">10</div>
+                    <div>
+                        <strong>File Size</strong>
+                        <p>Keep your file within the 10 MB upload limit.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✓</div>
+                    <div>
+                        <strong>Clear Information</strong>
+                        <p>Include your skills, education and work experience.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">AI</div>
+                    <div>
+                        <strong>Resume Analysis</strong>
+                        <p>Your uploaded document will be processed by the ATS system.</p>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+        <p style="color:#927d6e;font-size:12px;margin-top:35px;">
+            Smart ATS · Enterprise Resume Management
+        </p>
+
+    </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

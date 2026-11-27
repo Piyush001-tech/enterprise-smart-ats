@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Smart ATS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { background:#080706; color:#fff8f2; min-height:100vh; }
+        .app-page { padding:0 7%; min-height:100vh; }
+        .app-header {
+            height:82px; display:flex; align-items:center;
+            justify-content:space-between; border-bottom:1px solid #493020;
+        }
+        .app-brand { color:white; text-decoration:none; font-size:23px; font-weight:900; }
+        .app-brand span { color:#ff7900; }
+        .back-link { color:#ffad61; text-decoration:none; font-size:13px; }
+        .app-hero { padding:65px 0 40px; }
+        .eyebrow { color:#ff922d; letter-spacing:3px; font-size:11px; font-weight:bold; }
+        .app-hero h1 { font-size:clamp(32px,5vw,48px); margin:15px 0; letter-spacing:-1.5px; }
+        .app-hero h1 span { color:#ff7900; }
+        .app-hero p { color:#b8aaa0; font-size:14px; line-height:1.8; }
+        .app-toolbar {
+            display:flex; justify-content:space-between; align-items:center;
+            gap:15px; flex-wrap:wrap; margin:25px 0;
+        }
+        .app-toolbar h2 { font-size:20px; }
+        .app-controls { display:flex; gap:10px; flex-wrap:wrap; }
+        .app-controls input, .app-controls select {
+            background:#17100c; color:#fff8f2; border:1px solid #493020;
+            border-radius:9px; padding:12px 14px; outline:none;
+        }
+        .app-controls input { min-width:220px; }
+        .app-controls input:focus, .app-controls select:focus { border-color:#ff7900; }
+        #applicationsContainer { display:grid; gap:16px; padding-bottom:60px; }
+        .application-card {
+            background:linear-gradient(110deg,#1b120d,#120c08);
+            border:1px solid #493020; border-radius:15px; padding:23px;
+            display:flex; justify-content:space-between; align-items:center;
+            gap:20px; flex-wrap:wrap;
+        }
+        .application-card h3 { font-size:18px; margin-bottom:10px; }
+        .application-meta { display:flex; flex-wrap:wrap; gap:18px; color:#b8aaa0; font-size:12px; }
+        .application-meta strong { color:#fff8f2; }
+        .application-right { display:flex; align-items:center; gap:18px; }
+        .match-score { text-align:center; }
+        .match-score strong { display:block; color:#ff922d; font-size:23px; }
+        .match-score small { color:#b8aaa0; font-size:10px; }
+        .status {
+            padding:8px 13px; border-radius:20px; font-size:11px;
+            background:#39200f; color:#ffad61; border:1px solid #75421f;
+        }
+        .empty-state, .error-state {
+            padding:45px 20px; text-align:center; border:1px solid #493020;
+            background:#17100c; border-radius:15px; color:#b8aaa0;
+        }
+        .empty-state h3, .error-state h3 { color:#fff8f2; margin-bottom:10px; }
+        .empty-state a { display:inline-block; margin-top:18px; color:#ff922d; text-decoration:none; }
+        .app-count { color:#b8aaa0; font-size:12px; }
+        @media(max-width:600px) {
+            .app-page { padding:0 5%; }
+            .app-hero { padding:45px 0 25px; }
+            .application-card { align-items:flex-start; }
+            .application-right { width:100%; justify-content:space-between; }
+            .app-controls input { min-width:0; width:100%; }
+        }
+    </style>
+
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body>
+<main class="app-page">
+    <header class="app-header">
+        <a href="../index.html" class="app-brand">Smart<span>ATS.</span></a>
+        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    </header>
+
+    <section class="app-hero">
+        <span class="eyebrow">CANDIDATE WORKSPACE</span>
+        <h1>My <span>Applications.</span></h1>
+        <p>Track your job applications, AI match scores and recruitment progress in one place.</p>
+    </section>
+
+    <section class="app-toolbar">
+        <div>
+            <h2>Application History</h2>
+            <p class="app-count" id="applicationCount">Loading applications...</p>
+        </div>
+        <div class="app-controls">
+            <input type="search" id="searchApplications" placeholder="Search job title...">
+            <select id="statusFilter">
+                <option value="all">All statuses</option>
+                <option value="APPLIED">Applied</option>
+                <option value="SHORTLISTED">Shortlisted</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="SELECTED">Selected</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="applicationsContainer">
+        <div class="empty-state">Loading your applications...</div>
+    </section>
+</main>
+<script src="../js/auth.js"></script>
+<script src="../js/applications.js"></script>
+</body>
+</html>

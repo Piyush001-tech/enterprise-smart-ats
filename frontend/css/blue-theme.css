@@ -1,0 +1,191 @@
+:root {
+    --background: #080d1b !important;
+    --surface: #111d36 !important;
+    --surface-light: #1b2d50 !important;
+    --text: #edf4ff !important;
+    --muted: #9aaccb !important;
+    --accent: #4385ff !important;
+    --accent-light: #75baff !important;
+    --border: rgba(105, 145, 220, .22) !important;
+    --success: #48d6a0 !important;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 5%, rgba(48, 105, 225, .20), transparent 38%),
+        radial-gradient(ellipse at 90% 15%, rgba(130, 80, 230, .15), transparent 35%),
+        #080d1b !important;
+    color: #edf4ff !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+}
+
+.navbar, .sidebar, .recruiter-sidebar {
+    background: rgba(10, 19, 39, .94) !important;
+    border-color: rgba(105, 145, 220, .20) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.logo span, .brand span, .brand, .tag, .orange,
+.feature-icon, .jobs-header h1, .jobs-brand > span:last-child,
+.jobs-eyebrow, .jobs-hero h1 span, .stat-icon {
+    color: #65aaff !important;
+}
+
+.nav a:hover, nav a:hover, .side-link:hover,
+.side-link.active, .nav.active,
+.sidebar nav a:hover, .sidebar nav a.active {
+    color: #91c8ff !important;
+    background: rgba(55, 119, 235, .17) !important;
+    border-color: rgba(93, 157, 255, .35) !important;
+}
+
+.primary-button, .nav-button, .refresh,
+button.primary, .job-card button, .btn:not(.secondary):not(.danger),
+.auth-container button, .upload-button {
+    background: linear-gradient(110deg, #2878f5, #7959e8) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: 0 5px 22px rgba(48, 105, 235, .22);
+}
+
+.primary-button:hover, .nav-button:hover, .refresh:hover,
+.job-card button:hover, .btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.secondary-button, .btn.secondary {
+    background: rgba(30, 52, 91, .55) !important;
+    color: #dceaff !important;
+    border-color: rgba(105, 155, 235, .35) !important;
+}
+
+.hero, .features, .jobs-page, .app-page {
+    background:
+        radial-gradient(ellipse at 80% 15%, rgba(48, 105, 225, .16), transparent 42%),
+        #080d1b !important;
+    color: #edf4ff !important;
+}
+
+.hero h1 span, .score, .jobs-hero h1 span {
+    color: #65aaff !important;
+    text-shadow: 0 0 28px rgba(65, 145, 255, .22);
+}
+
+.hero-card, .feature-card, .stat, .panel,
+.job-card, .interview-card, .info-card,
+.candidate-card, .table-wrap, .app-card,
+.application-card, .quick-action, .empty,
+.message, .auth-card {
+    background: linear-gradient(145deg, rgba(28, 49, 87, .78), rgba(15, 27, 52, .88)) !important;
+    border: 1px solid rgba(105, 155, 235, .20) !important;
+    color: #edf4ff !important;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.stat:hover, .feature-card:hover, .job-card:hover,
+.quick-action:hover, .candidate-card:hover {
+    border-color: rgba(93, 157, 255, .55) !important;
+    box-shadow: 0 12px 35px rgba(39, 105, 230, .15);
+}
+
+.stat strong, .stat h2, .score {
+    color: #75baff !important;
+}
+
+p, .muted, .hero-content p, .feature-card p,
+.job-card p, .jobs-hero p, label {
+    color: #9aaccb !important;
+}
+
+input, select, textarea,
+.app-controls input, .app-controls select {
+    background: rgba(12, 24, 47, .88) !important;
+    color: #edf4ff !important;
+    border: 1px solid rgba(105, 145, 220, .28) !important;
+    border-radius: 10px !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #7188ad !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #579aff !important;
+    box-shadow: 0 0 0 3px rgba(65, 135, 255, .14) !important;
+    outline: none;
+}
+
+select option {
+    background: #101c35;
+    color: #edf4ff;
+}
+
+table { color: #dceaff !important; }
+
+th {
+    color: #82baff !important;
+    background: rgba(48, 91, 160, .15) !important;
+    border-color: rgba(105, 145, 220, .17) !important;
+}
+
+td {
+    color: #d0def3 !important;
+    border-color: rgba(105, 145, 220, .14) !important;
+}
+
+tbody tr:hover {
+    background: rgba(57, 111, 202, .10) !important;
+}
+
+.filter, .pill, .role, .jobs-live-label {
+    background: rgba(45, 91, 165, .18) !important;
+    color: #91c8ff !important;
+    border: 1px solid rgba(105, 155, 235, .27) !important;
+}
+
+.filter.active {
+    background: linear-gradient(110deg, #2878f5, #7959e8) !important;
+    color: white !important;
+}
+
+.progress {
+    background: #263b60 !important;
+}
+
+.progress div, #profileProgressBar {
+    background: linear-gradient(90deg, #2878f5, #8b70ff) !important;
+}
+
+.score-circle {
+    border-color: #4385ff !important;
+    border-right-color: #263b60 !important;
+    color: #75baff !important;
+}
+
+footer {
+    background: transparent !important;
+    color: #7185a6 !important;
+    border-color: rgba(105, 145, 220, .18) !important;
+}
+
+a { transition: .25s ease; }
+
+button, .primary-button, .secondary-button {
+    transition: .25s ease;
+}
+
+::selection {
+    background: #4385ff;
+    color: white;
+}
+
+@media(max-width: 650px) {
+    .navbar { background: rgba(10, 19, 39, .97) !important; }
+}

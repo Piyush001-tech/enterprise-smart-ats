@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Management | Smart ATS</title><link rel="stylesheet" href="../css/recruiter.css">
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="brand">SMART ATS.</div>
+  <nav>
+    <a href="recruiter-dashboard.html">▦ &nbsp; Overview</a>
+    <a href="recruiter-jobs.html">▤ &nbsp; Manage Jobs</a>
+    <a href="recruiter-applications.html">◷ &nbsp; Applications</a>
+    <a href="recruiter-candidates.html">♙ &nbsp; Candidates</a>
+    <a class="active" href="recruiter-interviews.html">▣ &nbsp; Interviews</a>
+  </nav>
+</aside>
+<main class="main">
+<header class="header"><div><h1>Interview Management</h1><p class="muted">Recruiter workspace · Manage your hiring process</p></div>
+<div class="profile"><span id="recruiterName">Recruiter</span><button class="btn secondary" onclick="logout()">Logout</button></div></header>
+
+<section class="panel"><h2 id="interviewFormTitle">Schedule Interview</h2>
+<form id="interviewForm" class="form-grid">
+<input type="hidden" id="interviewId">
+<div class="field"><label for="applicationId">Application *</label><select id="applicationId" required><option value="">Select application</option></select></div>
+<div class="field"><label for="interviewDate">Date and time *</label><input id="interviewDate" type="datetime-local" required></div>
+<div class="field"><label for="interviewType">Interview type</label><select id="interviewType"><option>Online</option><option>In-person</option><option>Phone</option><option>Technical</option><option>HR</option></select></div>
+<div class="field"><label for="interviewerName">Interviewer name</label><input id="interviewerName"></div>
+<div class="field full"><label for="meetingLink">Meeting link / location</label><input id="meetingLink"></div>
+<div class="field"><label for="interviewStatus">Status</label><select id="interviewStatus"><option>SCHEDULED</option><option>COMPLETED</option><option>CANCELLED</option></select></div>
+<div class="field"><label for="feedback">Feedback</label><input id="feedback"></div>
+<div class="field full"><div class="actions"><button class="btn" type="submit">Save Interview</button><button class="btn secondary" type="button" id="clearInterview">Clear</button></div></div>
+</form><p class="message" id="interviewMessage"></p></section>
+<section class="panel"><h2>Scheduled Interviews</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Application</th><th>Date</th><th>Type</th><th>Interviewer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="interviewsTable"><tr><td colspan="7">Loading interviews...</td></tr></tbody></table></div></section>
+</main></div><script src="../js/auth.js"></script>
+<script src="../js/recruiter-common.js"></script><script src="../js/recruiter-interviews.js"></script></body></html>

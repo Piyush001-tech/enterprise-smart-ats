@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart ATS | Intelligent Recruitment Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/blue-theme.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">Smart<span>ATS</span></a>
+
+    <nav>
+        <a href="#features">Features</a>
+        <a href="pages/login.html" id="loginLink">Login</a>
+        <a href="pages/login.html" id="registerLink" class="nav-button">Get Started</a>
+        <a href="pages/dashboard.html" id="dashboardLink" style="display:none;">Dashboard</a>
+        <a href="#" id="logoutLink" style="display:none;">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">INTELLIGENT RECRUITMENT PLATFORM</span>
+
+            <h1>Hire Smarter.<br>
+                Find Your <span>Future.</span>
+            </h1>
+
+            <p>
+                A smarter way to connect talented candidates with
+                the right opportunities. Upload resumes, discover jobs
+                and simplify recruitment.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="pages/login.html" class="primary-button">
+                    Get Started
+                </a>
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="card-top">
+                <span>Resume Analysis</span>
+                <span class="status">● Active</span>
+            </div>
+
+            <h2>Candidate Match</h2>
+
+            <div class="score">92%</div>
+            <p>Excellent skill compatibility</p>
+
+            <div class="progress">
+                <div></div>
+            </div>
+
+            <div class="match-details">
+                <span>Skills Match</span>
+                <strong>92%</strong>
+            </div>
+            <div class="match-details">
+                <span>Experience</span>
+                <strong>88%</strong>
+            </div>
+            <div class="match-details">
+                <span>Education</span>
+                <strong>95%</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span class="tag">OUR PLATFORM</span>
+            <h2>Everything You Need to Recruit Better</h2>
+            <p>Powerful tools designed to simplify the hiring process.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Resume Screening</h3>
+                <p>Upload resumes and analyze candidate information.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Matching</h3>
+                <p>Compare candidate skills against job requirements.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Candidate Ranking</h3>
+                <p>Rank applicants using their matching scores.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Interview Management</h3>
+                <p>Organize and manage candidate interviews.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Smart ATS. Built for smarter recruitment.</p>
+</footer>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const loggedIn = Boolean(sessionStorage.getItem("userId"));
+
+    const login = document.getElementById("loginLink");
+    const register = document.getElementById("registerLink");
+    const dashboard = document.getElementById("dashboardLink");
+    const logout = document.getElementById("logoutLink");
+
+    login.style.display = loggedIn ? "none" : "inline-block";
+    register.style.display = loggedIn ? "none" : "inline-block";
+    dashboard.style.display = loggedIn ? "inline-block" : "none";
+    logout.style.display = loggedIn ? "inline-block" : "none";
+
+    document.querySelectorAll(".nav-button, .hero-buttons .primary-button")
+        .forEach(link => {
+            link.href = loggedIn ? "pages/dashboard.html" : "pages/login.html";
+        });
+
+    logout.addEventListener("click", function(event) {
+        event.preventDefault();
+        sessionStorage.clear();
+        window.location.href = "index.html";
+    });
+});
+</script>
+
+</body>
+</html>

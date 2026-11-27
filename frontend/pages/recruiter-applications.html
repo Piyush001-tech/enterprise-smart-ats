@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Management | Smart ATS</title><link rel="stylesheet" href="../css/recruiter.css">
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="brand">SMART ATS.</div>
+  <nav>
+    <a href="recruiter-dashboard.html">▦ &nbsp; Overview</a>
+    <a href="recruiter-jobs.html">▤ &nbsp; Manage Jobs</a>
+    <a class="active" href="recruiter-applications.html">◷ &nbsp; Applications</a>
+    <a href="recruiter-candidates.html">♙ &nbsp; Candidates</a>
+    <a href="recruiter-interviews.html">▣ &nbsp; Interviews</a>
+  </nav>
+</aside>
+<main class="main">
+<header class="header"><div><h1>Application Management</h1><p class="muted">Recruiter workspace · Manage your hiring process</p></div>
+<div class="profile"><span id="recruiterName">Recruiter</span><button class="btn secondary" onclick="logout()">Logout</button></div></header>
+
+<section class="panel"><h2>Review Applications</h2>
+<div class="toolbar"><input id="applicationSearch" placeholder="Search job, candidate or ID"><select id="statusFilter"><option value="ALL">All statuses</option><option>APPLIED</option><option>SHORTLISTED</option><option>REJECTED</option><option>INTERVIEW</option><option>HIRED</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Application</th><th>Candidate</th><th>Job</th><th>Match</th><th>Status</th><th>Actions</th></tr></thead><tbody id="applicationsTable"><tr><td colspan="6">Loading applications...</td></tr></tbody></table></div>
+<p class="message" id="applicationMessage"></p></section>
+</main></div><script src="../js/auth.js"></script>
+<script src="../js/recruiter-common.js"></script><script src="../js/recruiter-applications.js"></script></body></html>

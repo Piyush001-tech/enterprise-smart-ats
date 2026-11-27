@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | Enterprise Smart ATS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .recruiter-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #080706;
+            color: #FFF8F2;
+        }
+        .recruiter-sidebar {
+            width: 250px;
+            padding: 30px 20px;
+            background: #17100C;
+            border-right: 1px solid #493020;
+            flex-shrink: 0;
+        }
+        .recruiter-brand {
+            color: #FF7900;
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 42px;
+        }
+        .recruiter-sidebar nav {
+            display: block;
+        }
+        .recruiter-sidebar nav a {
+            display: block;
+            color: #B8AAA0;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+        }
+        .recruiter-sidebar nav a.active,
+        .recruiter-sidebar nav a:hover {
+            background: #302016;
+            color: #FF9B16;
+        }
+        .recruiter-main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+        .recruiter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        .recruiter-header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+        .recruiter-muted {
+            color: #B8AAA0;
+        }
+        .recruiter-profile {
+            background: #1C100A;
+            border: 1px solid #493020;
+            border-radius: 12px;
+            padding: 12px 18px;
+            color: #FF9B16;
+        }
+        .recruiter-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .recruiter-stat {
+            background: #17100C;
+            border: 1px solid #493020;
+            border-radius: 14px;
+            padding: 23px;
+        }
+        .recruiter-stat p {
+            color: #B8AAA0;
+            margin: 0 0 15px;
+        }
+        .recruiter-stat h2 {
+            color: #FF9B16;
+            font-size: 30px;
+            margin: 0;
+        }
+        .recruiter-panel {
+            background: #17100C;
+            border: 1px solid #493020;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+        .recruiter-panel h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+        .recruiter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .recruiter-action {
+            display: inline-block;
+            text-decoration: none;
+            background: #FF7900;
+            color: #080706;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 9px;
+        }
+        .recruiter-action.secondary {
+            background: #302016;
+            color: #FF9B16;
+            border: 1px solid #493020;
+        }
+        .recruiter-table-wrap {
+            overflow-x: auto;
+        }
+        .recruiter-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+        .recruiter-table th,
+        .recruiter-table td {
+            padding: 14px;
+            border-bottom: 1px solid #493020;
+            text-align: left;
+        }
+        .recruiter-table th {
+            color: #FF9B16;
+        }
+        @media (max-width: 1000px) {
+            .recruiter-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 650px) {
+            .recruiter-layout {
+                display: block;
+            }
+            .recruiter-sidebar {
+                width: auto;
+                padding: 18px;
+            }
+            .recruiter-brand {
+                margin-bottom: 15px;
+            }
+            .recruiter-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .recruiter-sidebar nav a {
+                padding: 9px;
+                margin: 0;
+            }
+            .recruiter-main {
+                padding: 22px 16px;
+            }
+            .recruiter-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .recruiter-stat {
+                padding: 16px;
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body>
+<div class="recruiter-layout">
+
+    <aside class="recruiter-sidebar">
+        <div class="recruiter-brand">SMART ATS.</div>
+
+        <nav>
+            <a href="recruiter-dashboard.html" class="active">▦ &nbsp; Overview</a>
+            <a href="recruiter-jobs.html">▤ &nbsp; Manage Jobs</a>
+            <a href="recruiter-applications.html">◷ &nbsp; Applications</a>
+            <a href="recruiter-candidates.html">♙ &nbsp; Candidates</a>
+            <a href="recruiter-interviews.html">▣ &nbsp; Interviews</a>
+        </nav>
+    </aside>
+
+    <main class="recruiter-main">
+
+        <header class="recruiter-header">
+            <div>
+                <h1>Recruiter Dashboard</h1>
+                <p class="recruiter-muted">Manage your hiring process in one place.</p>
+            </div>
+
+            <div class="recruiter-profile">
+                <span id="recruiterName">Recruiter</span>
+            </div>
+        </header>
+
+        <section class="recruiter-stats">
+            <div class="recruiter-stat">
+                <p>Active Jobs</p>
+                <h2 id="activeJobsCount">--</h2>
+            </div>
+
+            <div class="recruiter-stat">
+                <p>Total Applications</p>
+                <h2 id="applicationsCount">--</h2>
+            </div>
+
+            <div class="recruiter-stat">
+                <p>Shortlisted</p>
+                <h2 id="shortlistedCount">--</h2>
+            </div>
+
+            <div class="recruiter-stat">
+                <p>Interviews</p>
+                <h2 id="interviewsCount">--</h2>
+            </div>
+        </section>
+
+        <section class="recruiter-panel">
+            <h2>Quick Actions</h2>
+            <div class="recruiter-actions">
+                <a href="recruiter-jobs.html" class="recruiter-action">+ Post a Job</a>
+                <a href="recruiter-applications.html" class="recruiter-action secondary">View Applications</a>
+                <a href="recruiter-candidates.html" class="recruiter-action secondary">Browse Candidates</a>
+            </div>
+        </section>
+
+        <section class="recruiter-panel">
+            <h2>Recent Applications</h2>
+            <div class="recruiter-table-wrap">
+                <table class="recruiter-table">
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Job</th>
+                            <th>Match Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentApplications">
+                        <tr>
+                            <td colspan="4" class="recruiter-muted">Dashboard data will appear here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="recruiter-muted" id="dashboardMessage">
+            Loading recruiter dashboard...
+        </p>
+
+    </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/recruiter-dashboard.js"></script>
+</body>
+</html>

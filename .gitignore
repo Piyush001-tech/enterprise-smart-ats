@@ -1,0 +1,35 @@
+# Java / Maven
+target/
+*.class
+
+# Uploaded resumes
+uploads/
+*.log
+
+# Secrets
+.security.properties
+**/.security.properties
+.env
+.env.*
+!.env.example
+
+# Mac and IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Backup folders
+backups/
+security-backup*/
+frontend-security-backup*/
+
+# Local inspection report
+security-inspection-report.txt
+
+# Local backup files and duplicate project folder
+*.backup
+/enterprise-smart-ats/
+
+# Local backup files and duplicate project folder
+*.backup
+/enterprise-smart-ats/

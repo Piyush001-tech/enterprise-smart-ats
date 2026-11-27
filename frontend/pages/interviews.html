@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart ATS | My Interviews</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{background:#080706;color:#fff8f2;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#120c08;border-right:1px solid #493020;padding:28px 20px;flex-shrink:0}
+.brand{font-size:25px;font-weight:900;color:white;text-decoration:none}
+.brand span,.orange{color:#ff7900}
+.side-label{color:#927d6e;font-size:10px;letter-spacing:2px;margin:42px 12px 15px}
+.sidebar nav{display:block}
+.side-link{display:block;padding:13px 15px;color:#b8aaa0;text-decoration:none;border-radius:9px;margin:7px 0;font-size:13px}
+.side-link.active,.side-link:hover{background:#39200f;color:#ff922d}
+.side-link.active{border-left:3px solid #ff7900}
+.main{flex:1;min-width:0;padding:35px 5%}
+h1{font-size:29px;margin-bottom:8px}
+.subtitle{color:#b8aaa0;font-size:13px;margin-bottom:30px}
+.interview-card{background:#17100c;border:1px solid #493020;border-radius:15px;padding:23px;margin-bottom:16px}
+.card-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.card-top h2{font-size:18px;margin-bottom:8px}
+.meta{color:#b8aaa0;font-size:13px;line-height:2}
+.status{color:#ffad61;background:#39200f;border:1px solid #75421f;padding:7px 12px;border-radius:30px;font-size:11px;height:max-content}
+.details{border-top:1px solid #493020;margin-top:18px;padding-top:15px;color:#c0aea0;font-size:13px;line-height:2}
+.meeting{display:inline-block;margin-top:13px;color:#ff922d;text-decoration:none;font-size:13px}
+.empty,.message{background:#17100c;border:1px solid #493020;border-radius:15px;padding:28px;color:#b8aaa0;line-height:1.8}
+@media(max-width:700px){.layout{display:block}.sidebar{width:100%;padding:16px}.side-label{display:none}.sidebar nav{display:flex;gap:5px;overflow-x:auto;margin-top:15px}.side-link{white-space:nowrap;margin:0;padding:10px}.main{padding:25px 5%}h1{font-size:24px}}
+</style>
+
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a href="../index.html" class="brand">Smart<span>ATS.</span></a>
+<p class="side-label">WORKSPACE</p>
+<nav>
+<a class="side-link" href="dashboard.html">▦ &nbsp; Overview</a>
+<a class="side-link" href="upload-resume.html">▤ &nbsp; My Resume</a>
+<a class="side-link" href="jobs.html">⌕ &nbsp; Find Jobs</a>
+<a class="side-link" href="applications.html">◷ &nbsp; Applications</a>
+<a class="side-link active" href="interviews.html">▣ &nbsp; Interviews</a>
+</nav>
+<p class="side-label">ACCOUNT</p>
+<a class="side-link" href="#" id="logoutLink">↪ &nbsp; Logout</a>
+</aside>
+<main class="main">
+<h1>My <span class="orange">Interviews</span></h1>
+<p class="subtitle">View interviews scheduled for your job applications.</p>
+<div id="interviewsContainer" class="message">Loading your interviews...</div>
+</main>
+</div>
+<script src="../js/auth.js"></script>
+<script src="../js/interviews.js"></script>
+</body>
+</html>

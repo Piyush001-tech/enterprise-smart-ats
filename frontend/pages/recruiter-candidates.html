@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate Directory | Smart ATS</title><link rel="stylesheet" href="../css/recruiter.css">
+<link rel="stylesheet" href="../css/blue-theme.css">
+</head>
+<body><div class="layout">
+<aside class="sidebar">
+  <div class="brand">SMART ATS.</div>
+  <nav>
+    <a href="recruiter-dashboard.html">▦ &nbsp; Overview</a>
+    <a href="recruiter-jobs.html">▤ &nbsp; Manage Jobs</a>
+    <a href="recruiter-applications.html">◷ &nbsp; Applications</a>
+    <a class="active" href="recruiter-candidates.html">♙ &nbsp; Candidates</a>
+    <a href="recruiter-interviews.html">▣ &nbsp; Interviews</a>
+  </nav>
+</aside>
+<main class="main">
+<header class="header"><div><h1>Candidate Directory</h1><p class="muted">Recruiter workspace · Manage your hiring process</p></div>
+<div class="profile"><span id="recruiterName">Recruiter</span><button class="btn secondary" onclick="logout()">Logout</button></div></header>
+
+<section class="panel"><h2>Candidate Profiles</h2><div class="toolbar"><input id="candidateSearch" placeholder="Search name, email or skills"></div>
+<div id="candidateList" class="card-grid"><p class="muted">Loading candidates...</p></div><p class="message" id="candidateMessage"></p></section>
+<section class="panel hidden" id="resumePanel"><div class="header"><h2 id="resumeTitle">Resume</h2><button class="btn secondary" id="closeResume">Close</button></div><pre id="resumeText" style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px"></pre></section>
+</main></div><script src="../js/auth.js"></script>
+<script src="../js/recruiter-common.js"></script><script src="../js/recruiter-candidates.js"></script></body></html>
